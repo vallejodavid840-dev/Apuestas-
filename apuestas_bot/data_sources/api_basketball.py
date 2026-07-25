@@ -3,6 +3,7 @@ from datetime import date
 import requests
 
 import config
+from data_sources.cache import cached
 
 _BASE_URL = f"https://{config.BASKETBALL_API_HOST}"
 _HEADERS = {
@@ -16,6 +17,7 @@ def _get(endpoint: str, params: dict):
     return response.json().get("response")
 
 
+@cached(ttl_seconds=900)
 def get_games_today() -> list[dict]:
     today = date.today().isoformat()
     games = []
@@ -30,6 +32,7 @@ def get_games_today() -> list[dict]:
     return games
 
 
+@cached(ttl_seconds=6 * 3600)
 def get_team_statistics(team_id: int, league_id: int) -> dict:
     return (
         _get(
@@ -40,13 +43,16 @@ def get_team_statistics(team_id: int, league_id: int) -> dict:
     )
 
 
+@cached(ttl_seconds=6 * 3600)
 def get_standings(league_id: int) -> list[dict]:
     return _get("standings", {"league": league_id, "season": config.BASKETBALL_SEASON}) or []
 
 
+@cached(ttl_seconds=6 * 3600)
 def get_head_to_head(home_team_id: int, away_team_id: int) -> list[dict]:
     return _get("games/h2h", {"h2h": f"{home_team_id}-{away_team_id}"}) or []
 
 
+@cached(ttl_seconds=3600)
 def get_odds(game_id: int) -> list[dict]:
     return _get("odds", {"game": game_id}) or []

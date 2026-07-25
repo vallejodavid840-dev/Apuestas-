@@ -1,10 +1,12 @@
 import requests
 
 import config
+from data_sources.cache import cached
 
 _BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 
 
+@cached(ttl_seconds=1800)
 def get_weather(city: str) -> dict | None:
     """Clima actual en la ciudad del estadio. Devuelve None si no hay API key o no se encuentra la ciudad."""
     if not config.OPENWEATHER_API_KEY or not city:

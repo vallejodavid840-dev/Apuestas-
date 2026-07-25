@@ -27,6 +27,30 @@ manda un resumen con un pronóstico y el porqué a un chat de Telegram.
    de motivos.
 4. Manda cada evento como un mensaje de Telegram.
 
+## ¿Esto es gratis de verdad? (sí, para siempre)
+
+Ninguna de las APIs que usa este bot pide tarjeta ni es una prueba que se
+vence. Todas tienen un **plan gratis permanente**, solo que con una cuota que
+se reinicia cada día — como un plan de datos del celular, no como una
+demo que caduca:
+
+| Servicio | Plan gratis | ¿Se acaba algún día? |
+|---|---|---|
+| Telegram Bot API | Prácticamente sin límite para uso normal | No, nunca |
+| API-FOOTBALL (api-sports.io) | 100 requests/día | No, se resetea cada 24h |
+| API-BASKETBALL (api-sports.io) | 100 requests/día | No, se resetea cada 24h |
+| OpenWeatherMap | 1.000 requests/día | No, se resetea cada 24h |
+
+Con las 2 ligas de fútbol y la NBA que vienen por defecto en
+`.env.example`, un reporte diario usa bien poquitas requests de las 100
+disponibles. El bot además guarda en caché (`data_sources/cache.py`) los
+datos que cambian poco —estadísticas de equipo e historial h2h por 6
+horas, lesionados/cuotas por 1 hora, clima por 30 min— así que si corrés
+`/partidos` varias veces en el mismo día no vuelve a gastar cuota en lo
+mismo. Si en algún momento agregás muchas ligas más y un día se te acaba
+la cuota, el bot simplemente vuelve a funcionar al día siguiente cuando se
+resetea — no hay que pagar nada ni crear cuenta nueva.
+
 ## Instalación
 
 ```bash
